@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>English with Anwar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F1B30;
+  --card: #1a2a45;
+  --card2: #22345a;
+  --navy: #1B2B4B;
+  --purple: #5B3598;
+  --green: #009E60;
+  --gold: #C9A84C;
+  --red: #E74C3C;
+  --text: #EEF2FF;
+  --muted: #8899BB;
+  --border: #2a3a5a;
+  --radius: 16px;
+  --vowel: #7dd3fc;
+  --silent: #94a3b8;
+  --double: #E74C3C;
+}
+.light {
+  --bg: #f0f4ff;
+  --card: #ffffff;
+  --card2: #e8eef8;
+  --navy: #dde6f8;
+  --purple: #5B3598;
+  --green: #007a4a;
+  --gold: #a07820;
+  --text: #1a2a45;
+  --muted: #5566aa;
+  --border: #c8d4ec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;min-height:100vh;transition:background 0.3s,color 0.3s}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--navy),var(--purple));padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.3)}
+.header-left{display:flex;flex-direction:column}
+.header-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#fff}
+.header-sub{font-size:11px;color:#c0cce8;margin-top:1px}
+.header-right{display:flex;align-items:center;gap:8px}
+.day-badge{background:var(--gold);color:#1a1a1a;font-weight:700;font-size:12px;padding:4px 12px;border-radius:20px}
+.theme-btn{background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center}
+
+/* PROGRESS */
+.progress-wrap{background:var(--navy);padding:8px 18px 10px}
+.progress-bg{background:var(--border);border-radius:8px;height:5px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#00c97a);border-radius:8px;transition:width 0.5s}
+.progress-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+
+/* SCREENS */
+.screen{display:none;flex-direction:column;align-items:center;padding:14px;max-width:480px;margin:0 auto;width:100%}
+.screen.active{display:flex}
+
+/* HOME */
+.home-card{width:100%;background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 4px 20px rgba(0,0,0,0.2);margin-bottom:12px}
+.home-title{font-size:20px;font-weight:900;text-align:center;margin-bottom:16px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-box{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat-num{font-size:28px;font-weight:900}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:3px}
+.green{color:var(--green)} .gold{color:var(--gold)} .purple-c{color:#c4a8ff}
+
+/* BANNERS */
+.banner{width:100%;border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:14px;cursor:pointer;display:none}
+.banner.show{display:flex}
+.banner-weekly{background:linear-gradient(135deg,var(--purple),#3d1f7a);box-shadow:0 4px 16px rgba(91,53,152,0.4)}
+.banner-monthly{background:linear-gradient(135deg,#9a5c00,#c9841c);box-shadow:0 4px 16px rgba(201,168,76,0.35)}
+.banner-icon{font-size:28px}
+.banner-text h3{font-size:15px;font-weight:900;color:#fff}
+.banner-text p{font-size:12px;color:rgba(255,255,255,0.75);margin-top:2px}
+
+/* BUTTONS */
+.btn{width:100%;padding:14px;border-radius:12px;border:none;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px;transition:transform 0.1s,opacity 0.2s}
+.btn:active{transform:scale(0.98)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),#3d1f7a);color:#fff}
+.btn-secondary{background:transparent;border:1.5px solid var(--border);color:var(--muted)}
+.btn-green{background:linear-gradient(135deg,var(--green),#007a4a);color:#fff}
+.btn-sm{font-size:13px;padding:10px 8px;margin-bottom:0}
+
+/* FLASHCARD */
+.card-counter{font-size:12px;color:var(--muted);align-self:flex-end;margin-bottom:8px}
+
+.flashcard{width:100%;background:var(--card);border-radius:var(--radius);padding:18px 16px;box-shadow:0 6px 24px rgba(0,0,0,0.25);position:relative;overflow:hidden}
+.flashcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--green))}
+
+.type-badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:10px;font-weight:700}
+.type-daily{background:rgba(0,158,96,0.15);color:var(--green);border:1px solid var(--green)}
+.type-pro{background:rgba(91,53,152,0.2);color:#c4a8ff;border:1px solid #7b55c2}
+.type-mistake{background:rgba(231,76,60,0.15);color:#ff8a80;border:1px solid var(--red)}
+.type-replace{background:rgba(201,168,76,0.15);color:var(--gold);border:1px solid var(--gold)}
+
+/* WORD ROW */
+.word-row{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.word-en{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:var(--text);direction:ltr}
+.word-ar-inline{font-size:18px;font-weight:700;color:#c4a8ff}
+.word-pron{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--gold);direction:ltr;margin-bottom:12px}
+
+/* phonetic */
+.v{font-weight:900;color:var(--vowel)}
+.s{text-decoration:underline;text-decoration-color:var(--silent);text-underline-offset:3px}
+.d{color:var(--double);font-weight:900}
+
+/* IMAGE + SENTENCE ROW */
+.img-sent-row{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start}
+.word-img{width:110px;min-width:110px;height:80px;border-radius:10px;object-fit:cover;background:var(--card2)}
+.img-placeholder{width:110px;min-width:110px;height:80px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:28px}
+.sent-box{flex:1;background:rgba(255,255,255,0.05);border-right:3px solid var(--purple);border-radius:0 8px 8px 0;padding:8px 10px}
+.light .sent-box{background:rgba(0,0,0,0.04)}
+.sent-en{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--text);direction:ltr;text-align:left;line-height:1.5;margin-bottom:4px}
+.sent-ar{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* CARD ACTIONS */
+.card-actions-top{display:flex;gap:8px;margin-bottom:10px}
+.act-btn{flex:1;padding:10px 6px;border-radius:10px;border:none;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:transform 0.1s}
+.act-btn:active{transform:scale(0.97)}
+.act-speak{background:rgba(91,53,152,0.2);border:1px solid var(--purple);color:#c4a8ff}
+.act-prev{background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+.act-next{background:rgba(0,158,96,0.15);border:1px solid var(--green);color:var(--green)}
+
+.card-actions-main{display:flex;gap:8px;margin-bottom:8px}
+.act-know{background:linear-gradient(135deg,var(--green),#007a4a);color:#fff}
+.act-skip{background:linear-gradient(135deg,var(--purple),#3d1f7a);color:#fff}
+
+.card-actions-bottom{display:flex;gap:8px}
+.act-home{flex:1;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+.act-reset-day{flex:1;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+.act-reset-week{flex:1;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+
+/* WRITE BOX */
+.write-box{display:none;margin-top:10px;padding:12px;background:var(--card2);border-radius:12px}
+.write-hint{font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px}
+.write-input{width:100%;background:var(--bg);border:1.5px solid var(--border);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:17px;padding:9px 12px;border-radius:9px;direction:ltr;text-align:left;margin-bottom:6px}
+.write-feedback{font-size:12px;text-align:center;min-height:18px;font-weight:700}
+
+/* SUMMARY */
+.summary-card{width:100%;background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:12px;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.summary-title{font-size:20px;font-weight:900;text-align:center;margin-bottom:16px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.word-list{display:flex;flex-direction:column;gap:6px}
+.word-list-item{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border-radius:9px;padding:9px 12px}
+.wli-en{font-family:'Space Grotesk',sans-serif;font-weight:600;direction:ltr;font-size:15px}
+.wli-ar{font-size:12px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot-green{background:var(--green)} .dot-red{background:var(--red)}
+.mistake-note{margin-top:10px;padding:10px;border-radius:9px;font-size:12px;text-align:center}
+.mn-pending{background:rgba(231,76,60,0.1);color:#ff8a80}
+.mn-clear{background:rgba(0,158,96,0.1);color:var(--green)}
+
+/* QUIZ */
+.quiz-counter{font-size:12px;color:var(--muted);text-align:center;margin-bottom:10px}
+.quiz-q{width:100%;background:var(--card);border-radius:var(--radius);padding:20px;text-align:center;margin-bottom:12px;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.quiz-q-label{font-size:11px;color:var(--muted);margin-bottom:8px}
+.quiz-sentence{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;direction:ltr;line-height:1.6;color:var(--text)}
+.quiz-blank{display:inline-block;border-bottom:2px solid var(--purple);min-width:80px;color:var(--purple)}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:12px}
+.quiz-opt{background:var(--card);border:2px solid var(--border);color:var(--text);border-radius:12px;padding:13px 16px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;text-align:right;transition:all 0.2s}
+.quiz-opt.correct{background:rgba(0,158,96,0.15);border-color:var(--green);color:var(--green)}
+.quiz-opt.wrong{background:rgba(231,76,60,0.15);border-color:var(--red);color:var(--red)}
+.quiz-opt.disabled{pointer-events:none}
+
+/* RESULT */
+.result-emoji{font-size:56px;text-align:center;margin:16px 0 8px}
+.result-title{font-size:24px;font-weight:900;text-align:center;margin-bottom:4px}
+.result-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:20px}
+.score-circle{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--green) var(--pct),var(--border) 0);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.score-inner{width:82px;height:82px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.score-num{font-size:24px;font-weight:900;color:var(--green)}
+.score-lbl{font-size:10px;color:var(--muted)}
+.red-c{color:var(--red)}
+/* CATEGORY BUTTONS */
+.cat-btn{padding:9px 6px;border-radius:10px;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;text-align:center}
+.cat-btn.active{background:rgba(91,53,152,0.2);border-color:var(--purple);color:#c4a8ff}
+.cat-btn:active{transform:scale(0.97)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-title">English with Anwar</div>
+    <div class="header-sub">نتعلم كل يوم 5 كلمات مع الجمل</div>
+  </div>
+  <div class="header-right">
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <div class="day-badge" id="dayBadge">اليوم 1</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-bg"><div class="progress-fill" id="mainProgress" style="width:0%"></div></div>
+  <div class="progress-labels">
+    <span id="progressLabel">0 / 2000 كلمة</span>
+    <span id="weekLabel">الأسبوع 1</span>
+  </div>
+</div>
+
+<!-- HOME SCREEN -->
+<div class="screen active" id="homeScreen">
+  <div style="height:12px"></div>
+
+  <div class="banner banner-monthly" id="monthlyBanner" onclick="startMonthlyReview()">
+    <div class="banner-icon">🥇</div>
+    <div class="banner-text"><h3>المراجعة الشهرية!</h3><p>اختبري نفسك على 140 كلمة</p></div>
+  </div>
+
+  <div class="banner banner-weekly" id="weeklyBanner" onclick="startWeeklyReview()">
+    <div class="banner-icon">🏆</div>
+    <div class="banner-text"><h3>مراجعة الأسبوع!</h3><p>راجعي 35 كلمة واختبري نفسك</p></div>
+  </div>
+
+  <div class="home-card">
+    <div class="home-title">تعلم مع Anwar 🤖</div>
+
+    <!-- فلتر التصنيف -->
+    <div style="margin-bottom:14px">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;text-align:center">اختاري تصنيف الكلمات</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <button class="cat-btn active" id="cat-work" onclick="setCategory('work')">🏢 العمل والاجتماعات</button>
+        <button class="cat-btn" id="cat-food" onclick="setCategory('food')">🍽️ مطاعم وتسوق</button>
+        <button class="cat-btn" id="cat-hospital" onclick="setCategory('hospital')">🏥 المستشفى</button>
+        <button class="cat-btn" id="cat-travel" onclick="setCategory('travel')">✈️ مطار وسفر</button>
+        <button class="cat-btn" id="cat-all" onclick="setCategory('all')" style="grid-column:span 2">🔀 جميع الكلمات</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num green" id="statLearned">0</div><div class="stat-lbl">كلمة تعلمتِها</div></div>
+      <div class="stat-box"><div class="stat-num gold" id="statKnown">0</div><div class="stat-lbl">كلمة تعرفينها</div></div>
+      <div class="stat-box"><div class="stat-num purple-c" id="statDay">1</div><div class="stat-lbl">اليوم الحالي</div></div>
+      <div class="stat-box"><div class="stat-num" id="statStreak">🔥 0</div><div class="stat-lbl">أيام متتالية</div></div>
+    </div>
+    <button class="btn btn-primary" id="startBtn" onclick="startLesson()">▶ ابدأ درس اليوم</button>
+    <button class="btn btn-secondary" id="reviewBtn" style="display:none" onclick="startTodayReview()">🔁 راجعي كلمات اليوم</button>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary btn-sm" style="flex:1" onclick="resetDay()">🔄 إعادة اليوم</button>
+      <button class="btn btn-secondary btn-sm" style="flex:1" onclick="resetWeek()">🔄 إعادة الأسبوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARD SCREEN -->
+<div class="screen" id="cardScreen">
+  <div class="card-counter" id="cardCounter">1 / 5</div>
+  <div class="flashcard">
+    <span class="type-badge type-daily" id="cardBadge">💬 يومية</span>
+    <div class="word-en" id="cardWordEn" style="margin-bottom:6px"></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+      <div class="word-pron" id="cardPron" style="margin-bottom:0"></div>
+      <div class="word-ar-inline" id="cardWordAr"></div>
+    </div>
+
+    <div class="img-sent-row">
+      <div class="img-placeholder" id="cardImgWrap" style="width:80px;min-width:80px;height:60px">📷</div>
+      <div class="sent-box">
+        <div class="sent-en" id="cardSentEn"></div>
+        <div class="sent-ar" id="cardSentAr"></div>
+      </div>
+    </div>
+
+    <div class="card-actions-top">
+      <button class="act-btn act-speak" onclick="speakWord()">🔊 نطق</button>
+      <button class="act-btn act-prev" onclick="prevCard()">→ السابق</button>
+      <button class="act-btn act-next" onclick="nextCard()">← التالية</button>
+    </div>
+
+    <div class="card-actions-main">
+      <button class="act-btn act-skip" style="flex:1" onclick="skipKnown()">✓ أعرفها</button>
+    </div>
+
+    <div class="write-box" id="writeBox">
+      <div class="write-hint">✍️ اكتبيها مرة واحدة على الأقل للانتقال (اختياري)</div>
+      <input class="write-input" id="writeInput1" type="text" placeholder="اكتبي الكلمة..." autocomplete="off" autocorrect="off" spellcheck="false" oninput="checkWrite(1)">
+      <input class="write-input" id="writeInput2" type="text" placeholder="مرة ثانية (اختياري)..." autocomplete="off" autocorrect="off" spellcheck="false" oninput="checkWrite(2)" style="display:none">
+      <div class="write-feedback" id="writeFeedback"></div>
+      <button class="btn btn-green" style="margin-top:8px;margin-bottom:0" id="nextAfterWrite" onclick="goNextAfterWrite()" style="display:none">← التالية</button>
+    </div>
+
+    <div class="card-actions-bottom" style="margin-top:8px">
+      <button class="act-btn act-home" onclick="goHome()">🏠 رئيسية</button>
+      <button class="act-btn act-reset-day" onclick="resetDay()">🔄 اليوم</button>
+      <button class="act-btn act-reset-week" onclick="resetWeek()">🔄 الأسبوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY SCREEN -->
+<div class="screen" id="summaryScreen">
+  <div class="summary-card">
+    <div class="summary-title">✅ انتهى درس اليوم!</div>
+    <div class="sum-grid">
+      <div class="stat-box"><div class="stat-num green" id="sumKnown">0</div><div class="stat-lbl">أعرفها</div></div>
+      <div class="stat-box"><div class="stat-num red-c" id="sumNew">0</div><div class="stat-lbl">تحتاج مراجعة</div></div>
+    </div>
+    <div class="word-list" id="sumWordsList"></div>
+  </div>
+  <button class="btn btn-primary" onclick="startQuiz()">🎯 اختبار الدرس</button>
+  <button class="btn btn-secondary" onclick="goHome()">🏠 الرئيسية</button>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div class="screen" id="quizScreen">
+  <div class="quiz-counter" id="quizCounter">السؤال 1 / 5</div>
+  <div class="quiz-q">
+    <div class="quiz-q-label">أكملي الجملة:</div>
+    <div class="quiz-sentence" id="quizSentence"></div>
+  </div>
+  <input id="quizInput" type="text" placeholder="اكتبي الإجابة..." autocomplete="off" autocorrect="off" spellcheck="false"
+    style="width:100%;background:#fff;border:2px solid var(--border);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:17px;padding:12px 14px;border-radius:12px;direction:ltr;text-align:left;margin-bottom:10px;outline:none"
+    oninput="checkQuizInput()">
+  <div id="quizInputFeedback" style="font-size:12px;text-align:center;margin-bottom:8px;min-height:16px;font-weight:700"></div>
+  <div class="quiz-opts" id="quizOpts"></div>
+  <button class="btn btn-secondary" onclick="goHome()">🏠 الرئيسية</button>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="screen" id="resultScreen">
+  <div class="result-emoji" id="resultEmoji">🎉</div>
+  <div class="result-title" id="resultTitle">ممتاز!</div>
+  <div class="result-sub" id="resultSub"></div>
+  <div class="score-circle" id="scoreCircle" style="--pct:0deg">
+    <div class="score-inner">
+      <div class="score-num" id="scoreNum">0%</div>
+      <div class="score-lbl">نتيجتك</div>
+    </div>
+  </div>
+  <div class="summary-card" id="resultDetails"></div>
+  <button class="btn btn-primary" onclick="goHome()">🏠 الرئيسية</button>
+</div>
+
+<script>
+// ============================================================
+// WORDS — Day 1-7 (35 words) with correct phonetic markup
+// v = vowel (blue bold), s = silent (underline), d = double (red)
+// ============================================================
+const W = (en,enHTML,pron,ar,type,sent_en,sent_ar,img) => ({en,enHTML,pron,ar,type,sent_en,sent_ar,img});
+const V = (t) => `<span class="v">${t}</span>`;
+const S = (t) => `<span class="s">${t}</span>`;
+const D = (t) => `<span class="d">${t}</span>`;
+const C = (t) => t; // consonant - no markup
+
+const WORDS = [
+// DAY 1
+W("contract",`c<span class="v">o</span>ntr<span class="v">a</span>ct`,"/ˈkɒn.trækt/  كون-ترَكت","عقد","pro","We need to review the ___ before signing.","نحتاج مراجعة العقد قبل التوقيع.","contract document signing"),
+W("maintain",`m<span class="v">ai</span>nt<span class="v">ai</span>n`,"/meɪnˈteɪn/  مَين-تَين","يصون","pro","Our team works to ___ the roads every month.","فريقنا يعمل على صيانة الطرق كل شهر.","road maintenance worker"),
+W("report",`r<span class="v">e</span>p<span class="v">o</span>rt`,"/rɪˈpɔːrt/  ري-بورت","تقرير","daily","Please send the monthly ___ by Thursday.","من فضلك أرسلي التقرير الشهري يوم الخميس.","business report document"),
+W("approve",`<span class="v">a</span><span class="d">pp</span>r<span class="v">o</span>ve`,"/əˈpruːv/  أ-بروف","يعتمد","pro","The manager needs to ___ the invoice first.","المدير يحتاج يعتمد الفاتورة أولاً.","manager approving document"),
+W("schedule",`<span class="d">sch</span><span class="v">e</span>d<span class="v">u</span>le`,"/ˈskedʒ.uːl/  سكيج-يول","جدول","daily","Can you check the ___ for next week?","ممكن تتحققين من الجدول للأسبوع القادم؟","work schedule calendar"),
+// DAY 2
+W("invoice",`<span class="v">i</span>nv<span class="v">oi</span>ce`,"/ˈɪn.vɔɪs/  إن-فويس","فاتورة","pro","The contractor submitted the ___ last week.","المقاول قدّم الفاتورة الأسبوع الماضي.","invoice bill payment"),
+W("deadline",`d<span class="v">ea</span>dl<span class="v">i</span>ne`,"/ˈded.laɪn/  دِد-لاين","الموعد النهائي","daily","The ___ for the project is end of June.","الموعد النهائي للمشروع نهاية يونيو.","deadline calendar urgent"),
+W("inspect",`<span class="v">i</span>nsp<span class="v">e</span>ct`,"/ɪnˈspekt/  إن-سبكت","يتفقّد","pro","We must ___ the site before the payment.","يجب أن نتفقد الموقع قبل الدفع.","site inspection engineer"),
+W("meeting",`m<span class="v">ee</span>t<span class="v">i</span>ng`,"/ˈmiː.tɪŋ/  ميـ-تنج","اجتماع","daily","The weekly ___ starts at 9 AM sharp.","الاجتماع الأسبوعي يبدأ الساعة 9 صباحاً.","business meeting office"),
+W("budget",`b<span class="v">u</span>dg<span class="v">e</span>t`,"/ˈbʌdʒ.ɪt/  بَدج-ِت","ميزانية","pro","We are within the approved ___ this quarter.","نحن ضمن الميزانية المعتمدة هذا الربع.","budget finance money"),
+// DAY 3
+W("performance",`p<span class="v">e</span>rf<span class="v">o</span>rm<span class="v">a</span>nce`,"/pərˈfɔːr.məns/  بَر-فور-مَنس","أداء","pro","The contractor's ___ was rated excellent.","تم تقييم أداء المقاول بممتاز.","performance evaluation chart"),
+W("complaint",`c<span class="v">o</span>mpl<span class="v">ai</span>nt`,"/kəmˈpleɪnt/  كَم-بلَيْنت","بلاغ","pro","The ___ was closed within 24 hours.","تم إغلاق البلاغ خلال 24 ساعة.","complaint form customer service"),
+W("update",`<span class="v">u</span>pd<span class="v">a</span>te`,"/ˈʌp.deɪt/  أب-دَيت","يُحدّث","daily","Please ___ the status in the system.","من فضلك حدّثي الحالة في النظام.","software update progress"),
+W("landscape",`l<span class="v">a</span>nds<span class="v">ca</span>pe`,"/ˈlænd.skeɪp/  لَند-سكَيب","تشجير","pro","The ___ contract covers 12 parks.","عقد التشجير يغطي 12 حديقة.","landscape garden park green"),
+W("urgent",`<span class="v">u</span>rg<span class="v">e</span>nt`,"/ˈɜːr.dʒənt/  أُر-جَنت","عاجل","daily","This repair request is marked as ___.","طلب الإصلاح هذا مُعلَّم بأنه عاجل.","urgent priority red label"),
+// DAY 4
+W("department",`d<span class="v">e</span>p<span class="v">a</span>rtm<span class="v">e</span>nt`,"/dɪˈpɑːrt.mənt/  دي-بارت-مِنت","إدارة","pro","Each ___ submits its own monthly report.","كل إدارة ترفع تقريرها الشهري.","office department building"),
+W("evaluate",`<span class="v">e</span>v<span class="v">a</span>lu<span class="v">a</span>te`,"/ɪˈvæl.ju.eɪt/  إ-فال-يو-إيت","يقيّم","pro","We ___ contractors every quarter.","نقيّم المقاولين كل ربع سنة.","evaluation checklist performance"),
+W("submit",`s<span class="v">u</span>bm<span class="v">i</span>t`,"/səbˈmɪt/  سَب-مِت","يُقدّم","pro","Please ___ the documents before 5 PM.","من فضلك قدّمي المستندات قبل الساعة 5 مساءً.","submit documents folder"),
+W("issue",`<span class="v">i</span><span class="d">ss</span><span class="v">ue</span>`,"/ˈɪʃ.uː/  إِشـ-يو","مشكلة","daily","We need to resolve this ___ today.","نحتاج نحل هذه المشكلة اليوم.","problem solving issue"),
+W("confirm",`c<span class="v">o</span>nf<span class="v">i</span>rm`,"/kənˈfɜːrm/  كَن-فِرم","يؤكد","daily","Can you ___ the meeting time?","ممكن تؤكدي وقت الاجتماع؟","confirmation checkmark"),
+// DAY 5
+W("penalty",`p<span class="v">e</span>n<span class="v">a</span>lty`,"/ˈpen.əl.ti/  بِن-أل-تي","غرامة","pro","A ___ will be applied for late delivery.","سيتم تطبيق غرامة على التسليم المتأخر.","penalty fine contract"),
+W("scope",`sc<span class="v">o</span>pe`,"/skəʊp/  سكوب","نطاق العمل","pro","This work is outside the ___ of the contract.","هذا العمل خارج نطاق العقد.","project scope work plan"),
+W("delegate",`d<span class="v">e</span>l<span class="v">e</span>g<span class="v">a</span>te`,"/ˈdel.ɪ.ɡeɪt/  دِل-إ-جَيت","يُفوّض","pro","She will ___ the task to her team.","ستُفوّض المهمة لفريقها.","delegate team leadership"),
+W("proceed",`pr<span class="v">o</span>c<span class="v">ee</span>d`,"/prəˈsiːd/  برو-سيد","يتابع","daily","You may ___ with the repair work.","يمكنك المتابعة في أعمال الإصلاح.","proceed forward arrow"),
+W("handover",`h<span class="v">a</span>nd<span class="v">o</span>ver`,"/ˈhænd.oʊ.vər/  هاند-أوفَر","تسليم","pro","The ___ of the project was completed.","تم الانتهاء من تسليم المشروع.","handover keys project completion"),
+// DAY 6
+W("amendment",`<span class="v">a</span>m<span class="v">e</span>ndm<span class="v">e</span>nt`,"/əˈmend.mənt/  أ-مِند-مَنت","تعديل عقد","pro","We need an ___ to extend the contract.","نحتاج تعديلاً لتمديد العقد.","contract amendment document"),
+W("milestone",`m<span class="v">i</span>l<span class="v">e</span>st<span class="v">o</span>ne`,"/ˈmaɪl.stəʊn/  مايل-ستون","مرحلة رئيسية","pro","We reached the first ___ on time.","وصلنا للمرحلة الأولى في وقتها.","milestone achievement project"),
+W("shortage",`<span class="d">sh</span><span class="v">o</span>rt<span class="v">a</span>ge`,"/ˈʃɔːr.tɪdʒ/  شور-تِج","نقص","daily","There is a ___ of workers this week.","هناك نقص في العمالة هذا الأسبوع.","shortage supply chain"),
+W("resolution",`r<span class="v">e</span>s<span class="v">o</span>lut<span class="v">io</span>n`,"/ˌrez.əˈluː.ʃən/  ريز-أ-لو-شَن","حل","daily","We found a ___ to the problem.","وجدنا حلاً للمشكلة.","problem resolution solution"),
+W("approval",`<span class="v">a</span><span class="d">pp</span>r<span class="v">o</span>val`,"/əˈpruː.vəl/  أ-بروـ-فَل","اعتماد","pro","Waiting for management ___ on the budget.","ننتظر اعتماد الإدارة على الميزانية.","approval stamp signature"),
+// DAY 7
+W("extension",`<span class="v">e</span>xt<span class="v">e</span>ns<span class="v">io</span>n`,"/ɪkˈsten.ʃən/  إك-ستِن-شَن","تمديد","pro","We applied for a contract ___ of 6 months.","تقدمنا بطلب تمديد العقد لمدة 6 أشهر.","contract extension time"),
+W("defect",`d<span class="v">e</span>f<span class="v">e</span>ct`,"/ˈdiː.fekt/  ديـ-فِكت","عيب","pro","The ___ was reported and fixed immediately.","تم الإبلاغ عن العيب وإصلاحه فوراً.","defect quality inspection"),
+W("clarify",`cl<span class="v">a</span>r<span class="v">i</span>fy`,"/ˈklær.ɪ.faɪ/  كلار-إ-فاي","يوضح","daily","Can you ___ what is needed in this section?","ممكن توضحين ما المطلوب في هذا القسم؟","clarification explanation"),
+W("checklist",`<span class="d">ch</span><span class="v">e</span>ckl<span class="v">i</span>st`,"/ˈtʃek.lɪst/  تشيك-لِست","قائمة المراجعة","pro","Use the ___ before closing any request.","استخدمي قائمة المراجعة قبل إغلاق أي طلب.","checklist clipboard tasks"),
+W("overview",`<span class="v">o</span>v<span class="v">e</span>rv<span class="v">ie</span>w`,"/ˈoʊ.vər.vjuː/  أوـ-فَر-فيو","نظرة عامة","daily","Please give a brief ___ in the meeting.","من فضلك أعطي نظرة عامة مختصرة في الاجتماع.","overview summary presentation"),
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  currentDay:1, learnedDays:{}, knownWords:[], streakDays:[],
+  lastStudyDate:null, quizScores:{}, weeklyQuizScores:{},
+  monthlyQuizScore:null, mistakeQueue:[], theme:'light'
+};
+function saveState(){localStorage.setItem('eng_anwar_v3',JSON.stringify(state))}
+function loadState(){const s=localStorage.getItem('eng_anwar_v3');if(s)state=JSON.parse(s)}
+
+// ============================================================
+// THEME
+// ============================================================
+function toggleTheme(){
+  state.theme = state.theme==='dark'?'light':'dark';
+  applyTheme(); saveState();
+}
+function applyTheme(){
+  document.body.className = state.theme==='light'?'light':'';
+  document.getElementById('themeBtn').textContent = state.theme==='light'?'🌙':'☀️';
+}
+
+// ============================================================
+// HOME
+// ============================================================
+function updateHome(){
+  const learned=Object.values(state.learnedDays).flat().length;
+  const known=state.knownWords.length;
+  document.getElementById('statLearned').textContent=learned;
+  document.getElementById('statKnown').textContent=known;
+  document.getElementById('statDay').textContent=state.currentDay;
+  document.getElementById('statStreak').textContent=`🔥 ${state.streakDays.length}`;
+  document.getElementById('dayBadge').textContent=`اليوم ${state.currentDay}`;
+
+  const total=Math.min((state.currentDay-1)*5+(state.learnedDays[state.currentDay]?.length||0),WORDS.length);
+  document.getElementById('mainProgress').style.width=(total/WORDS.length*100)+'%';
+  document.getElementById('progressLabel').textContent=`${total} / ${WORDS.length} كلمة`;
+  document.getElementById('weekLabel').textContent=`الأسبوع ${Math.ceil(state.currentDay/7)}`;
+
+  const totalDone=Object.keys(state.learnedDays).length;
+  const weekNum=Math.floor(totalDone/7);
+  const weekDone=totalDone>0&&totalDone%7===0;
+  const weekReviewDone=state.weeklyQuizScores&&state.weeklyQuizScores[weekNum];
+  document.getElementById('weeklyBanner').className='banner banner-weekly'+(weekDone&&!weekReviewDone?' show':'');
+
+  const monthDone=totalDone>=28;
+  const monthReviewDone=state.monthlyQuizScore!=null;
+  document.getElementById('monthlyBanner').className='banner banner-monthly'+(monthDone&&!monthReviewDone?' show':'');
+
+  const todayDone=state.learnedDays[state.currentDay]?.length===5;
+  document.getElementById('reviewBtn').style.display=todayDone?'block':'none';
+  document.getElementById('startBtn').textContent=todayDone?'▶ درس اليوم التالي':'▶ ابدأ درس اليوم';
+}
+
+function goHome(){showScreen('homeScreen');updateHome()}
+
+// ============================================================
+// LESSON
+// ============================================================
+let lessonWords=[],lessonIdx=0,lessonResults=[];
+let writeUnlocked=false;
+
+function getDayWords(day){
+  const catWords = getCategoryWords();
+  if(catWords){
+    const start=((day-1)*5)%catWords.length;
+    const slice=[];
+    for(let i=0;i<5;i++) slice.push({...catWords[(start+i)%catWords.length],idx:start+i});
+    return slice;
+  }
+  const start=(day-1)*5;
+  return WORDS.slice(start,start+5).map((w,i)=>({...w,idx:start+i}));
+}
+
+function startLesson(){
+  const todayDone=state.learnedDays[state.currentDay]?.length===5;
+  if(todayDone&&state.currentDay<Math.ceil(WORDS.length/5)){state.currentDay++;saveState()}
+  const mistakes=(state.mistakeQueue||[]).map(i=>({...WORDS[i],idx:i,isMistake:true}));
+  lessonWords=[...mistakes,...getDayWords(state.currentDay)];
+  lessonIdx=0;lessonResults=[];
+  showScreen('cardScreen');showCard();
+}
+
+function startTodayReview(){
+  lessonWords=getDayWords(state.currentDay);
+  lessonIdx=0;lessonResults=[];showScreen('cardScreen');showCard();
+}
+
+function showCard(){
+  const wb=document.getElementById('writeBox');
+  wb.style.display='none';
+  writeUnlocked=false;
+  document.getElementById('writeInput1').value='';
+  document.getElementById('writeInput2').value='';
+  document.getElementById('writeFeedback').textContent='';
+  document.getElementById('writeInput1').style.borderColor='';
+  document.getElementById('writeInput2').style.display='none';
+  document.getElementById('writeInput2').style.borderColor='';
+  document.getElementById('nextAfterWrite').style.display='none';
+
+  const w=lessonWords[lessonIdx];
+  if(!w)return;
+  document.getElementById('cardCounter').textContent=`${lessonIdx+1} / ${lessonWords.length}`;
+
+  // badge
+  const badge=document.getElementById('cardBadge');
+  if(w.isMistake){badge.className='type-badge type-mistake';badge.textContent='🔁 مراجعة خطأ'}
+  else if(w.isReplacement){badge.className='type-badge type-replace';badge.textContent='⚡ كلمة بديلة'}
+  else{badge.className='type-badge '+(w.type==='pro'?'type-pro':'type-daily');badge.textContent=w.type==='pro'?'🏢 مهنية العمل':'💬 يومية'}
+
+  document.getElementById('cardWordEn').innerHTML=w.enHTML;
+  document.getElementById('cardWordAr').textContent=w.ar;
+  document.getElementById('cardPron').textContent=w.pron;
+  const sentFull = (w.sent_en||w.sentence_en||'').replace(/___/g, w.en);
+  document.getElementById('cardSentEn').textContent = sentFull;
+  document.getElementById('cardSentAr').textContent = w.sent_ar||w.sentence_ar||'';
+
+  // image
+  const wrap=document.getElementById('cardImgWrap');
+  wrap.className='img-placeholder';wrap.style='';wrap.textContent='⏳';
+  const img=new Image();
+  img.onload=()=>{wrap.className='word-img';wrap.style.backgroundImage=`url(${img.src})`;wrap.style.backgroundSize='cover';wrap.style.backgroundPosition='center';wrap.textContent=''};
+  img.onerror=()=>{wrap.textContent=w.type==='pro'?'📋':'💬'};
+  img.src=`https://source.unsplash.com/220x160/?${encodeURIComponent(w.img||w.en)}`;
+}
+
+// ============================================================
+// CARD ACTIONS
+// ============================================================
+function prevCard(){if(lessonIdx>0){lessonIdx--;showCard()}}
+
+function nextCard(){
+  // إذا ما كُتبت الكلمة — افتح مربع الكتابة
+  if(!writeUnlocked){
+    const wb=document.getElementById('writeBox');
+    wb.style.display='block';
+    document.getElementById('writeInput1').focus();
+    return;
+  }
+  advanceLesson(false);
+}
+
+function goNextAfterWrite(){advanceLesson(false)}
+
+function advanceLesson(known){
+  const w=lessonWords[lessonIdx];
+  lessonResults.push({word:w,known});
+  if(!known){
+    if(!state.mistakeQueue)state.mistakeQueue=[];
+    if(!w.isMistake&&!state.mistakeQueue.includes(w.idx))state.mistakeQueue.push(w.idx);
+  } else {
+    state.mistakeQueue=(state.mistakeQueue||[]).filter(i=>i!==w.idx);
+    if(!state.knownWords.includes(w.idx))state.knownWords.push(w.idx);
+  }
+  lessonIdx++;
+  if(lessonIdx<lessonWords.length){showCard()}
+  else{
+    const newR=lessonResults.filter(r=>!r.word.isMistake&&!r.word.isReplacement);
+    state.learnedDays[state.currentDay]=newR.map(r=>({idx:r.word.idx,known:r.known}));
+    const today=new Date().toDateString();
+    if(!state.streakDays.includes(today))state.streakDays.push(today);
+    state.lastStudyDate=today;
+    saveState();showSummary();
+  }
+}
+
+function skipKnown(){
+  const w=lessonWords[lessonIdx];
+  if(!w)return;
+  if(!state.knownWords.includes(w.idx))state.knownWords.push(w.idx);
+  state.mistakeQueue=(state.mistakeQueue||[]).filter(i=>i!==w.idx);
+  saveState();
+  const used=new Set([...lessonWords.map(x=>x.idx),...state.knownWords]);
+  let rep=null;
+  for(let i=0;i<WORDS.length;i++){if(!used.has(i)&&WORDS[i].type===w.type){rep={...WORDS[i],idx:i,isReplacement:true};break}}
+  if(!rep)for(let i=0;i<WORDS.length;i++){if(!used.has(i)){rep={...WORDS[i],idx:i,isReplacement:true};break}}
+  if(rep){lessonWords.splice(lessonIdx,1,rep);showCard()}
+  else{lessonIdx++;if(lessonIdx<lessonWords.length)showCard();else{saveState();showSummary()}}
+}
+
+function speakWord(){
+  const w=lessonWords[lessonIdx];if(!w)return;
+  window.speechSynthesis.cancel();
+  // 1. نطق الكلمة
+  const u1=new SpeechSynthesisUtterance(w.en);
+  u1.lang='en-US';u1.rate=0.85;
+  // 2. نطق الجملة ببطء بعد ثانية
+  const sent=(w.sent_en||w.sentence_en||'').replace(/___/g,w.en);
+  const u2=new SpeechSynthesisUtterance(sent);
+  u2.lang='en-US';u2.rate=0.7;
+  u1.onend=()=>setTimeout(()=>window.speechSynthesis.speak(u2),800);
+  window.speechSynthesis.speak(u1);
+}
+
+// ============================================================
+// CATEGORY SYSTEM
+// ============================================================
+const CAT_WORDS = {
+  work: [
+    {en:"agenda",enHTML:`<span class="v">a</span>g<span class="v">e</span>nd<span class="v">a</span>`,pron:"/əˈdʒen.də/  أ-جِن-دا",ar:"جدول أعمال",type:"pro",sent_en:"Please send the meeting ___ before tomorrow.",sent_ar:"من فضلك أرسلي جدول الأعمال قبل الغد.",img:"meeting agenda"},
+    {en:"minutes",enHTML:`m<span class="v">i</span>n<span class="v">u</span>t<span class="v">e</span>s`,pron:"/ˈmɪn.ɪts/  مِن-ِتس",ar:"محضر اجتماع",type:"pro",sent_en:"Who will take the ___ in today's meeting?",sent_ar:"من ستكتب محضر اجتماع اليوم؟",img:"meeting minutes notes"},
+    {en:"proposal",enHTML:`pr<span class="v">o</span>p<span class="v">o</span>s<span class="v">a</span>l`,pron:"/prəˈpəʊ.zəl/  برو-بو-زَل",ar:"مقترح",type:"pro",sent_en:"Please review the ___ before the meeting.",sent_ar:"من فضلك راجعي المقترح قبل الاجتماع.",img:"business proposal"},
+    {en:"feedback",enHTML:`f<span class="v">ee</span>db<span class="v">a</span>ck`,pron:"/ˈfiːd.bæk/  فيد-باك",ar:"ملاحظات",type:"pro",sent_en:"Your ___ is very important to us.",sent_ar:"ملاحظاتك مهمة جداً لنا.",img:"feedback review"},
+    {en:"assign",enHTML:`<span class="v">a</span>ss<span class="v">i</span>gn`,pron:"/əˈsaɪn/  أ-ساين",ar:"يكلّف",type:"pro",sent_en:"Please ___ the task to the right person.",sent_ar:"من فضلك كلّفي الشخص المناسب بالمهمة.",img:"task assignment"},
+    {en:"postpone",enHTML:`p<span class="v">o</span>stp<span class="v">o</span>ne`,pron:"/pəˈspəʊn/  بوست-بون",ar:"يؤجل",type:"pro",sent_en:"We need to ___ the meeting to next week.",sent_ar:"نحتاج تأجيل الاجتماع للأسبوع القادم.",img:"postpone delay calendar"},
+    {en:"action item",enHTML:`<span class="v">a</span>ct<span class="v">io</span>n <span class="v">i</span>t<span class="v">e</span>m`,pron:"/ˈæk.ʃən ˈaɪ.təm/  أَكشَن آيتم",ar:"بند للتنفيذ",type:"pro",sent_en:"Every ___ must have a responsible person.",sent_ar:"كل بند للتنفيذ يجب أن يكون له مسؤول.",img:"action items checklist"},
+    {en:"present",enHTML:`pr<span class="v">e</span>s<span class="v">e</span>nt`,pron:"/prɪˈzent/  بري-زِنت",ar:"يعرض",type:"pro",sent_en:"She will ___ the results in the meeting.",sent_ar:"ستعرض النتائج في الاجتماع.",img:"presentation business"},
+    {en:"follow up",enHTML:`f<span class="v">o</span>ll<span class="v">o</span>w <span class="v">u</span>p`,pron:"/ˈfɒl.əʊ ʌp/  فولو-أب",ar:"متابعة",type:"pro",sent_en:"Please ___ on this issue by Thursday.",sent_ar:"من فضلك تابعي هذه المسألة بحلول الخميس.",img:"follow up email"},
+    {en:"objective",enHTML:`<span class="v">o</span>bj<span class="v">e</span>ct<span class="v">i</span>ve`,pron:"/əbˈdʒek.tɪv/  أب-جِك-تِف",ar:"هدف",type:"pro",sent_en:"What is the main ___ of this project?",sent_ar:"ما هو الهدف الرئيسي لهذا المشروع؟",img:"objective goal target"},
+  ],
+  food: [
+    {en:"order",enHTML:`<span class="v">o</span>rd<span class="v">e</span>r`,pron:"/ˈɔːr.dər/  أور-دَر",ar:"طلب / يطلب",type:"daily",sent_en:"Can I take your ___ please?",sent_ar:"هل يمكنني أخذ طلبك من فضلك؟",img:"restaurant order waiter"},
+    {en:"receipt",enHTML:`r<span class="v">e</span>c<span class="v">ei</span>p<span class="s">t</span>`,pron:"/rɪˈsiːt/  ري-سيت",ar:"إيصال",type:"daily",sent_en:"Can I have the ___ please?",sent_ar:"ممكن الإيصال من فضلك؟",img:"receipt payment"},
+    {en:"discount",enHTML:`d<span class="v">i</span>sc<span class="v">ou</span>nt`,pron:"/ˈdɪs.kaʊnt/  دِس-كاونت",ar:"خصم",type:"daily",sent_en:"Is there a ___ on this item?",sent_ar:"هل يوجد خصم على هذا المنتج؟",img:"discount sale shopping"},
+    {en:"refund",enHTML:`r<span class="v">e</span>f<span class="v">u</span>nd`,pron:"/ˈriː.fʌnd/  ري-فَند",ar:"استرداد",type:"daily",sent_en:"I would like to request a ___ for this item.",sent_ar:"أود طلب استرداد لهذا المنتج.",img:"refund return shopping"},
+    {en:"menu",enHTML:`m<span class="v">e</span>n<span class="v">u</span>`,pron:"/ˈmen.juː/  مِن-يو",ar:"قائمة الطعام",type:"daily",sent_en:"Could I see the ___ please?",sent_ar:"هل يمكنني رؤية القائمة من فضلك؟",img:"restaurant menu food"},
+    {en:"bill",enHTML:`b<span class="v">i</span><span class="d">ll</span>`,pron:"/bɪl/  بِل",ar:"الحساب / الفاتورة",type:"daily",sent_en:"Can we have the ___ please?",sent_ar:"ممكن الحساب من فضلك؟",img:"restaurant bill check"},
+    {en:"cashier",enHTML:`c<span class="v">a</span><span class="d">sh</span><span class="v">ie</span>r`,pron:"/kæˈʃɪər/  كا-شير",ar:"الكاشير",type:"daily",sent_en:"Please pay at the ___ counter.",sent_ar:"من فضلك ادفعي عند الكاشير.",img:"cashier payment counter"},
+    {en:"exchange",enHTML:`<span class="v">e</span>xch<span class="v">a</span>nge`,pron:"/ɪksˈtʃeɪndʒ/  إكس-تشَينج",ar:"استبدال",type:"daily",sent_en:"Can I ___ this for a different size?",sent_ar:"هل يمكنني استبدال هذا بمقاس مختلف؟",img:"exchange return store"},
+    {en:"reservation",enHTML:`r<span class="v">e</span>s<span class="v">e</span>rv<span class="v">a</span>t<span class="v">io</span>n`,pron:"/ˌrez.əˈveɪ.ʃən/  ريز-أ-فَي-شَن",ar:"حجز",type:"daily",sent_en:"I have a ___ for two people.",sent_ar:"عندي حجز لشخصين.",img:"restaurant reservation table"},
+    {en:"takeaway",enHTML:`t<span class="v">a</span>k<span class="v">e</span><span class="v">a</span>w<span class="v">a</span>y`,pron:"/ˈteɪk.ə.weɪ/  تَيك-أ-وَي",ar:"وجبة خارج",type:"daily",sent_en:"Is this for here or ___?",sent_ar:"هل هذا هنا أم للخارج؟",img:"takeaway food delivery"},
+  ],
+  hospital: [
+    {en:"appointment",enHTML:`<span class="v">a</span>pp<span class="v">oi</span>ntm<span class="v">e</span>nt`,pron:"/əˈpɔɪnt.mənt/  أ-بوينت-مِنت",ar:"موعد طبي",type:"daily",sent_en:"I need to book an ___ with the doctor.",sent_ar:"أحتاج حجز موعد طبي مع الدكتور.",img:"doctor appointment medical"},
+    {en:"prescription",enHTML:`pr<span class="v">e</span>scr<span class="v">i</span>pt<span class="v">io</span>n`,pron:"/prɪˈskrɪp.ʃən/  بري-سكريب-شَن",ar:"وصفة طبية",type:"daily",sent_en:"The doctor gave me a ___ for antibiotics.",sent_ar:"الدكتور أعطاني وصفة طبية للمضادات الحيوية.",img:"prescription medicine doctor"},
+    {en:"symptoms",enHTML:`s<span class="v">y</span>mpt<span class="v">o</span>ms`,pron:"/ˈsɪmp.təmz/  سِمب-تَمز",ar:"أعراض",type:"daily",sent_en:"Please describe your ___ to the nurse.",sent_ar:"من فضلك صفي أعراضك للممرضة.",img:"symptoms medical health"},
+    {en:"emergency",enHTML:`<span class="v">e</span>m<span class="v">e</span>rg<span class="v">e</span>ncy`,pron:"/ɪˈmɜː.dʒən.si/  إ-مَر-جَن-سي",ar:"طوارئ",type:"daily",sent_en:"Please go to the ___ room immediately.",sent_ar:"من فضلك اذهبي لغرفة الطوارئ فوراً.",img:"emergency hospital room"},
+    {en:"allergic",enHTML:`<span class="v">a</span>ll<span class="v">e</span>rg<span class="v">i</span>c`,pron:"/əˈlɜː.dʒɪk/  أ-لَر-جِك",ar:"حساسية",type:"daily",sent_en:"I am ___ to penicillin.",sent_ar:"عندي حساسية من البنسلين.",img:"allergy medical"},
+    {en:"insurance",enHTML:`<span class="v">i</span>ns<span class="v">u</span>r<span class="v">a</span>nce`,pron:"/ɪnˈʃʊər.əns/  إن-شور-أنس",ar:"تأمين صحي",type:"daily",sent_en:"Do you have health ___?",sent_ar:"هل عندك تأمين صحي؟",img:"health insurance medical"},
+    {en:"ward",enHTML:`w<span class="v">a</span>rd`,pron:"/wɔːrd/  وورد",ar:"جناح المستشفى",type:"daily",sent_en:"The patient is in ___ number three.",sent_ar:"المريض في الجناح رقم ثلاثة.",img:"hospital ward room"},
+    {en:"discharge",enHTML:`d<span class="v">i</span>sch<span class="v">a</span>rge`,pron:"/ˈdɪs.tʃɑːrdʒ/  دِس-تشارج",ar:"خروج من المستشفى",type:"daily",sent_en:"The doctor approved her ___ today.",sent_ar:"الدكتور وافق على خروجها اليوم.",img:"hospital discharge patient"},
+    {en:"dosage",enHTML:`d<span class="v">o</span>s<span class="v">a</span>ge`,pron:"/ˈdəʊ.sɪdʒ/  دو-سِج",ar:"جرعة",type:"daily",sent_en:"What is the correct ___ for this medicine?",sent_ar:"ما الجرعة الصحيحة لهذا الدواء؟",img:"medicine dosage pills"},
+    {en:"surgery",enHTML:`s<span class="v">u</span>rg<span class="v">e</span>ry`,pron:"/ˈsɜː.dʒər.i/  سَر-جَري",ar:"عملية جراحية",type:"daily",sent_en:"She is scheduled for ___ next Monday.",sent_ar:"موعد عمليتها الجراحية الاثنين القادم.",img:"surgery operation hospital"},
+  ],
+  travel: [
+    {en:"boarding pass",enHTML:`b<span class="v">oa</span>rd<span class="v">i</span>ng p<span class="v">a</span>ss`,pron:"/ˈbɔː.dɪŋ pɑːs/  بور-دنج باس",ar:"بطاقة الصعود",type:"daily",sent_en:"Please have your ___ ready at the gate.",sent_ar:"من فضلك جهزي بطاقة الصعود عند البوابة.",img:"boarding pass airport travel"},
+    {en:"customs",enHTML:`c<span class="v">u</span>st<span class="v">o</span>ms`,pron:"/ˈkʌs.təmz/  كَس-تَمز",ar:"الجمارك",type:"daily",sent_en:"All passengers must go through ___.",sent_ar:"جميع المسافرين يجب أن يمروا بالجمارك.",img:"customs airport luggage"},
+    {en:"passport",enHTML:`p<span class="v">a</span>ssp<span class="v">o</span>rt`,pron:"/ˈpɑːs.pɔːrt/  باس-بورت",ar:"جواز سفر",type:"daily",sent_en:"Please show your ___ at the counter.",sent_ar:"من فضلك أظهري جواز سفرك عند الكاونتر.",img:"passport travel document"},
+    {en:"departure",enHTML:`d<span class="v">e</span>p<span class="v">a</span>rt<span class="v">u</span>re`,pron:"/dɪˈpɑː.tʃər/  دي-بار-تشَر",ar:"مغادرة",type:"daily",sent_en:"The ___ gate is number 12.",sent_ar:"بوابة المغادرة رقم 12.",img:"departure airport gate"},
+    {en:"arrival",enHTML:`<span class="v">a</span>rr<span class="v">i</span>v<span class="v">a</span>l`,pron:"/əˈraɪ.vəl/  أ-رايـ-فَل",ar:"وصول",type:"daily",sent_en:"What is the expected ___ time?",sent_ar:"ما وقت الوصول المتوقع؟",img:"arrival airport flight"},
+    {en:"check-in",enHTML:`ch<span class="v">e</span>ck-<span class="v">i</span>n`,pron:"/ˈtʃek.ɪn/  تشيك-إن",ar:"تسجيل الوصول",type:"daily",sent_en:"Online ___ is available 24 hours before.",sent_ar:"التسجيل الإلكتروني متاح قبل 24 ساعة.",img:"check in airport counter"},
+    {en:"luggage",enHTML:`l<span class="v">u</span>gg<span class="v">a</span>ge`,pron:"/ˈlʌɡ.ɪdʒ/  لَج-ِج",ar:"أمتعة",type:"daily",sent_en:"Please put your ___ on the belt.",sent_ar:"من فضلك ضعي أمتعتك على الحزام.",img:"luggage suitcase airport"},
+    {en:"transit",enHTML:`tr<span class="v">a</span>ns<span class="v">i</span>t`,pron:"/ˈtræn.zɪt/  ترانز-ِت",ar:"عبور",type:"daily",sent_en:"We have a ___ stop in Dubai.",sent_ar:"لدينا توقف عبور في دبي.",img:"transit airport connection"},
+    {en:"visa",enHTML:`v<span class="v">i</span>s<span class="v">a</span>`,pron:"/ˈviː.zə/  في-زا",ar:"تأشيرة",type:"daily",sent_en:"Do I need a ___ to enter this country?",sent_ar:"هل أحتاج تأشيرة لدخول هذا البلد؟",img:"visa passport stamp"},
+    {en:"delay",enHTML:`d<span class="v">e</span>l<span class="v">ay</span>`,pron:"/dɪˈleɪ/  دي-لَي",ar:"تأخير رحلة",type:"daily",sent_en:"The flight has a two-hour ___.",sent_ar:"الرحلة متأخرة ساعتين.",img:"flight delay airport"},
+  ]
+};
+
+let currentCategory = 'work';
+
+function setCategory(cat){
+  currentCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('cat-'+cat).classList.add('active');
+  saveState();
+  updateHome();
+}
+
+function getCategoryWords(){
+  if(currentCategory==='all') return null; // use WORDS
+  return CAT_WORDS[currentCategory]||null;
+}
+
+
+// ============================================================
+// WRITE BOX
+// ============================================================
+function checkWrite(num){
+  const w=lessonWords[lessonIdx];if(!w)return;
+  const correct=w.en.toLowerCase().trim();
+  const inp=document.getElementById('writeInput'+num);
+  const val=inp.value.toLowerCase().trim();
+  const fb=document.getElementById('writeFeedback');
+
+  if(val===correct){
+    inp.style.borderColor='var(--green)';
+    if(num===1){
+      fb.textContent='✅ صح! اكتبيها مرة ثانية (اختياري)';
+      fb.style.color='var(--green)';
+      writeUnlocked=true;
+      document.getElementById('writeInput2').style.display='block';
+      document.getElementById('nextAfterWrite').style.display='block';
+    } else {
+      fb.textContent='🎉 ممتاز! حفظتِها تماماً';
+      fb.style.color='var(--green)';
+    }
+  } else if(val.length>=correct.length){
+    inp.style.borderColor='var(--red)';
+    fb.textContent='❌ حاولي مرة ثانية';
+    fb.style.color='var(--red)';
+  } else {
+    inp.style.borderColor='';fb.textContent='';
+  }
+}
+
+// ============================================================
+// SUMMARY
+// ============================================================
+function showSummary(){
+  showScreen('summaryScreen');
+  const k=lessonResults.filter(r=>r.known&&!r.word.isMistake).length;
+  const n=lessonResults.filter(r=>!r.known&&!r.word.isMistake).length;
+  document.getElementById('sumKnown').textContent=k;
+  document.getElementById('sumNew').textContent=n;
+  const pending=state.mistakeQueue?state.mistakeQueue.length:0;
+  const note=pending>0
+    ?`<div class="mistake-note mn-pending">🔁 ${pending} كلمة ستنضاف لدرس الغد</div>`
+    :'';
+  document.getElementById('sumWordsList').innerHTML=
+    lessonResults.map(r=>`<div class="word-list-item"><div><div class="wli-en">${r.word.en}</div><div class="wli-ar">${r.word.ar}</div></div><div class="dot ${r.known?'dot-green':'dot-red'}"></div></div>`).join('')+note;
+}
+
+// ============================================================
+// QUIZ — sentence fill-in-the-blank
+// ============================================================
+let quizWords=[],quizIdx=0,quizScore=0,quizMode='lesson';
+
+function startQuiz(){quizMode='lesson';quizWords=[...lessonWords];quizIdx=0;quizScore=0;showScreen('quizScreen');showQuizQ()}
+function startWeeklyReview(){
+  quizMode='weekly';
+  const totalDone=Object.keys(state.learnedDays).length;
+  const wn=Math.max(1,Math.floor(totalDone/7));
+  const start=(wn-1)*35;
+  quizWords=WORDS.slice(start,Math.min(start+35,WORDS.length)).map((w,i)=>({...w,idx:start+i}));
+  quizIdx=0;quizScore=0;showScreen('quizScreen');showQuizQ();
+}
+function startMonthlyReview(){
+  quizMode='monthly';
+  quizWords=WORDS.slice(0,Math.min(140,WORDS.length)).map((w,i)=>({...w,idx:i}));
+  quizIdx=0;quizScore=0;showScreen('quizScreen');showQuizQ();
+}
+
+function showQuizQ(){
+  if(quizIdx>=quizWords.length){showResult();return}
+  const w=quizWords[quizIdx];
+  document.getElementById('quizCounter').textContent=`السؤال ${quizIdx+1} / ${quizWords.length}`;
+  const sent=w.sent_en||w.sentence_en||'';
+  const blanked=sent.replace(new RegExp(w.en,'gi'),'<span class="quiz-blank">_____</span>');
+  document.getElementById('quizSentence').innerHTML=blanked;
+
+  // reset input
+  const inp=document.getElementById('quizInput');
+  inp.value=''; inp.style.borderColor=''; inp.disabled=false;
+  document.getElementById('quizInputFeedback').textContent='';
+  setTimeout(()=>inp.focus(),100);
+
+  // options — English words
+  const correct=w.en;
+  const pool=quizWords.filter(x=>x.en!==correct);
+  const wrongs=shuffle(pool).slice(0,3).map(x=>x.en);
+  const opts=shuffle([correct,...wrongs]);
+  document.getElementById('quizOpts').innerHTML=opts.map(o=>
+    `<button class="quiz-opt" style="font-family:'Space Grotesk',sans-serif;direction:ltr;text-align:left" onclick="answerQ(this,'${o.replace(/'/g,"\\'")}','${correct.replace(/'/g,"\\'")}')">  ${o}</button>`
+  ).join('');
+}
+
+function checkQuizInput(){
+  const w=quizWords[quizIdx];if(!w)return;
+  const correct=w.en.toLowerCase().trim();
+  const inp=document.getElementById('quizInput');
+  const val=inp.value.toLowerCase().trim();
+  const fb=document.getElementById('quizInputFeedback');
+  if(val===correct){
+    inp.style.borderColor='var(--green)';
+    inp.disabled=true;
+    fb.textContent='✅ صح!';
+    fb.style.color='var(--green)';
+    quizScore++;
+    // highlight correct option
+    document.querySelectorAll('.quiz-opt').forEach(b=>{
+      b.classList.add('disabled');
+      if(b.textContent.trim()===w.en) b.classList.add('correct');
+    });
+    setTimeout(()=>{quizIdx++;showQuizQ()},1000);
+  } else if(val.length>=correct.length){
+    inp.style.borderColor='var(--red)';
+    fb.textContent='❌ حاولي مرة ثانية';
+    fb.style.color='var(--red)';
+  } else {
+    inp.style.borderColor='';fb.textContent='';
+  }
+}
+
+function answerQ(btn,chosen,correct){
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.add('disabled'));
+  document.getElementById('quizInput').disabled=true;
+  if(chosen===correct){
+    btn.classList.add('correct');quizScore++;
+    document.getElementById('quizInputFeedback').textContent='✅ صح!';
+    document.getElementById('quizInputFeedback').style.color='var(--green)';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-opt').forEach(b=>{if(b.textContent.trim()===correct)b.classList.add('correct')});
+    document.getElementById('quizInputFeedback').textContent='❌ الإجابة: '+correct;
+    document.getElementById('quizInputFeedback').style.color='var(--red)';
+    const w=quizWords[quizIdx];
+    if(!state.mistakeQueue)state.mistakeQueue=[];
+    if(!state.mistakeQueue.includes(w.idx))state.mistakeQueue.push(w.idx);
+    saveState();
+  }
+  setTimeout(()=>{quizIdx++;showQuizQ()},1200);
+}
+
+function showResult(){
+  showScreen('resultScreen');
+  const pct=Math.round(quizScore/quizWords.length*100);
+  document.getElementById('scoreCircle').style.setProperty('--pct',(pct*3.6)+'deg');
+  document.getElementById('scoreNum').textContent=pct+'%';
+  let em,ti;
+  if(pct===100){em='🏆';ti='مثالي!'}else if(pct>=80){em='🎉';ti='ممتاز!'}else if(pct>=60){em='👍';ti='كويس!'}else{em='💪';ti='واصلي!'}
+  document.getElementById('resultEmoji').textContent=em;
+  document.getElementById('resultTitle').textContent=ti;
+  let sub=`أجبتِ ${quizScore} من ${quizWords.length} صح`;
+  if(quizMode==='monthly')sub='🥇 المراجعة الشهرية — '+sub;
+  else if(quizMode==='weekly')sub='📅 مراجعة الأسبوع — '+sub;
+  document.getElementById('resultSub').textContent=sub;
+  if(quizMode==='monthly'){state.monthlyQuizScore=pct;saveState()}
+  else if(quizMode==='weekly'){if(!state.weeklyQuizScores)state.weeklyQuizScores={};const wn=Math.floor(Object.keys(state.learnedDays).length/7);state.weeklyQuizScores[wn]=pct;saveState()}
+  else{state.quizScores[state.currentDay]=pct;saveState()}
+  document.getElementById('resultDetails').innerHTML=`<div class="sum-grid" style="margin-bottom:0"><div class="stat-box"><div class="stat-num green">${quizScore}</div><div class="stat-lbl">صح</div></div><div class="stat-box"><div class="stat-num red-c">${quizWords.length-quizScore}</div><div class="stat-lbl">خطأ</div></div></div>`;
+}
+
+// ============================================================
+// RESET
+// ============================================================
+function resetDay(){
+  const dayResults = state.learnedDays[state.currentDay];
+  if(dayResults && dayResults.length > 0){
+    const unknown = dayResults.filter(r => !r.known);
+    if(unknown.length === 0){
+      // كل الكلمات معروفة — انتقل لليوم التالي
+      if(state.currentDay < Math.ceil(WORDS.length/5)){
+        state.currentDay++;
+      }
+    } else {
+      // أضف الكلمات غير المعروفة لقائمة الأخطاء
+      state.mistakeQueue = state.mistakeQueue || [];
+      unknown.forEach(r => {
+        if(!state.mistakeQueue.includes(r.idx)) state.mistakeQueue.push(r.idx);
+      });
+    }
+    delete state.learnedDays[state.currentDay-1] || delete state.learnedDays[state.currentDay];
+  } else {
+    delete state.learnedDays[state.currentDay];
+  }
+  saveState(); goHome();
+}
+function resetWeek(){
+  const cw=Math.ceil(state.currentDay/7);
+  const ws=(cw-1)*7+1,we=cw*7;
+  for(let d=ws;d<=we;d++)delete state.learnedDays[d];
+  state.knownWords=state.knownWords.filter(i=>i<(ws-1)*5||i>=(we)*5);
+  state.currentDay=ws;saveState();goHome();
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function shuffle(a){return[...a].sort(()=>Math.random()-0.5)}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+// ============================================================
+// INIT
+// ============================================================
+loadState();
+applyTheme();
+(function checkNewDay(){
+  const today=new Date().toDateString();
+  if(state.lastStudyDate&&state.lastStudyDate!==today){
+    const maxDay=Math.ceil(WORDS.length/5);
+    if(state.learnedDays[state.currentDay]?.length===5&&state.currentDay<maxDay){state.currentDay++;saveState()}
+  }
+})();
+updateHome();
+</script>
+</body>
+</html>
